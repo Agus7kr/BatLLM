@@ -347,3 +347,102 @@ El análisis permitió establecer la viabilidad conceptual de conservar las prin
 **Reflexión:** la incorporación de soporte V3 representa una oportunidad para ampliar las capacidades de análisis de las partidas y del comportamiento de los modelos, además de mantener las funcionalidades actuales. La disponibilidad de información adicional no implica necesariamente que toda ella deba incorporarse a la interfaz.
 
 **Siguiente paso:** discutir el alcance propuesto, diseñar la arquitectura de integración y preparar un plan de implementación y pruebas.
+
+---
+
+## 2026-12-08 - Clase 7
+
+**Tiempo y participantes:** 30 min de clase.
+
+**Temas tratados:** actualización de Modelito y avances de los integrantes del taller.
+
+Se estableció como prioridad la estabilización de BatLLM y Game Analyzer. Se planteó coordinar con Alan la generación de trazas V3 y su consumo en Game Analyzer.
+
+## 2026-12-09 y 2026-12-14 - Revisión del PR #18 y novedades del taller
+
+**Tiempo y participantes:** 4 h 15 min de trabajo individual, con asistencia de ChatGPT.
+
+- 09/12: 2 h 15 min.
+- 14/12: 2 h.
+
+**Trabajo:**
+
+### 1. Revisión de novedades y actualización de la documentación
+
+Se revisaron las indicaciones del docente y las novedades del repositorio del taller, incluyendo issues, pull requests y discusiones.
+
+Se actualizaron y publicaron las entradas de la bitácora hasta la semana 7 en el [PR #2](https://github.com/Taller-BatLLM/BatLLM/pull/2), se sincronizó la rama de documentación con la rama principal del taller y se revisaron las comprobaciones automáticas.
+
+### 2. Revisión técnica y pruebas del PR #18
+
+Se realizó una revisión del código y de los principales cambios introducidos en el [PR #18](https://github.com/Taller-BatLLM/BatLLM/pull/18), con especial atención a aquellos que podrían afectar al trabajo de incorporación de soporte para trazas V3 en Game Analyzer ([issue #11](https://github.com/Taller-BatLLM/BatLLM/issues/11)).
+
+Se probó el funcionamiento del juego con la versión correspondiente al PR, utilizando Ollama, así como la generación, carga y reproducción de partidas V2 en Game Analyzer.
+
+**Resultado:** se aprobó el PR #18 tras la revisión y las pruebas realizadas. Se identificaron aspectos pendientes de verificar relacionados con la selección de proveedores y se comprobó que persistía el problema de resaltado del turno activo en Game Analyzer.
+
+**Evidencia:** [Comentario de revisión y aprobación del PR #18](https://github.com/Taller-BatLLM/BatLLM/pull/18#pullrequestreview-6342461235).
+
+## 2026-12-13 - Coordinación del soporte de trazas V3 con Alan
+
+**Tiempo y participantes:** 2 h.
+
+- 1 h de trabajo individual, con asistencia de ChatGPT.
+- 1 h de reunión con Alan.
+
+**Trabajo:**
+
+Se preparó la reunión con Alan mediante la revisión y complementación del análisis realizado en sesiones anteriores sobre Game Analyzer y las trazas V2 y V3. A partir de la información recopilada, se elaboró un documento con una propuesta de coordinación.
+
+Durante la reunión se discutió la propuesta, el reparto de responsabilidades y la forma de coordinar el desarrollo de ambas contribuciones.
+
+**Resultado:** se acordó que Alan se encargaría de la generación de trazas V3 desde el juego y yo (Agustín) de su incorporación al Game Analyzer, manteniendo la compatibilidad con V2.
+
+Se acordó trabajar sobre el esquema V3 existente y priorizar la incorporación de los metadatos de los modelos necesarios para conservar las funcionalidades actuales de Game Analyzer.
+
+**Evidencia:** [Trazas V3 y Game Analyzer - Acuerdo](equipos/coordinacion-trazas-v3-game-analyzer.md).
+
+## 2026-12-14 al 2026-12-15 - Investigación técnica del soporte de trazas V3 en Game Analyzer
+
+**Tiempo y participantes:** 3 h 30 min de trabajo individual, con asistencia de ChatGPT y Codex.
+
+- 14/12: 2 h 30 min.
+- 15/12: 1 h.
+
+**Trabajo:**
+
+### 1. Análisis de los metadatos de los modelos
+
+Se profundizó en el análisis de los cambios introducidos por el PR #18 y sus implicancias para la incorporación de trazas V3 a Game Analyzer, especialmente en lo relativo al registro de los modelos utilizados y sus parámetros durante las partidas.
+
+Se evaluaron alternativas para incorporar esta información manteniendo el esquema V3 existente.
+
+### 2. Verificación y reproducción de trazas V3
+
+Se realizaron pruebas con trazas generadas de forma simulada para estudiar el alcance del verificador V3 respecto a las secuencias de jugadas y la reconstrucción de las partidas.
+
+También se evaluó la información disponible y las posibilidades de verificación y reproducción para los tres niveles de privacidad: Full, Redacted y Hashed.
+
+**Resultado:** se identificaron las posibilidades y limitaciones del verificador V3 y las diferencias en la información disponible según el nivel de privacidad, obteniendo elementos para orientar el diseño de su incorporación a Game Analyzer.
+
+## 2026-12-15 - Diseño de la arquitectura y funcionalidades del soporte V3 en Game Analyzer
+
+**Tiempo y participantes:** 1 h 30 min de trabajo individual, con asistencia de ChatGPT y Codex.
+
+**Trabajo:**
+
+### 1. Diseño de la arquitectura
+
+Se elaboró una propuesta de arquitectura para incorporar el soporte de trazas V3 manteniendo la compatibilidad con V2.
+
+Se planteó separar la carga y validación de las trazas, la representación interna de los datos, la reconstrucción y reproducción de las partidas, el análisis de la información y la integración con la interfaz gráfica.
+
+### 2. Diseño de las funcionalidades
+
+Se inició una revisión de las funcionalidades actuales de Game Analyzer para determinar cuáles conservar, adaptar o ampliar a partir de la información disponible en las trazas V3.
+
+Se avanzó en el diseño de las pestañas Prompts y Plays, considerando las diferencias entre V2 y V3 y las restricciones asociadas a los distintos niveles de privacidad.
+
+**Resultado:** se estableció una propuesta inicial de arquitectura y se avanzó en la definición funcional del soporte V3.
+
+**Siguiente paso:** completar el análisis de las funcionalidades de Game Analyzer y consolidar el diseño antes de comenzar su implementación.
